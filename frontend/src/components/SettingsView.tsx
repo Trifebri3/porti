@@ -246,13 +246,13 @@ export const SettingsView: React.FC<Props> = ({ settings, health, onRefresh, onN
                     className="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs text-slate-800"
                   />
                   <select
-                    value={form.gemini_model || 'gemini-2.5-flash'}
+                    value={form.gemini_model || 'gemini-3.5-flash-lite'}
                     onChange={(e) => setField('gemini_model', e.target.value)}
                     className="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs text-slate-800"
                   >
+                    <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite (Disarankan)</option>
                     <option value="gemini-2.5-flash">gemini-2.5-flash</option>
                     <option value="gemini-2.5-pro">gemini-2.5-pro</option>
-                    <option value="gemini-2.0-flash">gemini-2.0-flash</option>
                   </select>
                 </div>
 

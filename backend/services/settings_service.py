@@ -14,7 +14,7 @@ DEFAULT_SETTINGS: Dict[str, str] = {
     "ollama_base_url": os.getenv("OLLAMA_BASE_URL", "http://localhost:11434"),
     "ollama_model": os.getenv("OLLAMA_MODEL", "llama3.2"),
     "gemini_api_key": os.getenv("GEMINI_API_KEY", ""),
-    "gemini_model": os.getenv("GEMINI_MODEL", "gemini-2.5-flash"),
+    "gemini_model": os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite"),
     "default_ai_provider": "auto",
     "linkedin_client_id": os.getenv("LINKEDIN_CLIENT_ID", ""),
     "linkedin_client_secret": os.getenv("LINKEDIN_CLIENT_SECRET", ""),

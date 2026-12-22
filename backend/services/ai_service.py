@@ -68,7 +68,7 @@ async def check_ollama_status(db: Session) -> Dict[str, Any]:
 
 async def check_gemini_status(db: Session) -> Dict[str, Any]:
     api_key = get_setting(db, "gemini_api_key")
-    model = get_setting(db, "gemini_model") or "gemini-2.5-flash"
+    model = get_setting(db, "gemini_model") or "gemini-3.5-flash-lite"
     if not api_key:
         return {
             "available": False,
@@ -100,21 +100,32 @@ async def _call_ollama(base_url: str, model: str, prompt: str, system_prompt: st
 
 
 async def _call_gemini(api_key: str, model: str, prompt: str, system_prompt: str) -> str:
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}"
+    candidate_models = [model]
+    for fb in ("gemini-3.5-flash-lite", "gemini-2.5-flash-lite", "gemini-2.0-flash"):
+        if fb not in candidate_models:
+            candidate_models.append(fb)
+
     payload = {
         "system_instruction": {"parts": [{"text": system_prompt}]},
         "contents": [{"role": "user", "parts": [{"text": prompt}]}],
         "generationConfig": {"temperature": 0.65},
     }
+    last_err = None
     async with httpx.AsyncClient(timeout=60.0) as client:
-        resp = await client.post(url, json=payload)
-        resp.raise_for_status()
-        data = resp.json()
-        candidates = data.get("candidates", [])
-        if not candidates:
-            raise RuntimeError("Gemini mengembalikan respons kosong.")
-        parts = candidates[0].get("content", {}).get("parts", [])
-        return "".join(p.get("text", "") for p in parts).strip()
+        for m in candidate_models:
+            url = f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent?key={api_key}"
+            resp = await client.post(url, json=payload)
+            if resp.status_code == 404:
+                last_err = f"Model {m} tidak tersedia (404)"
+                continue
+            resp.raise_for_status()
+            data = resp.json()
+            candidates = data.get("candidates", [])
+            if not candidates:
+                raise RuntimeError("Gemini mengembalikan respons kosong.")
+            parts = candidates[0].get("content", {}).get("parts", [])
+            return "".join(p.get("text", "") for p in parts).strip()
+    raise RuntimeError(last_err or "Tidak ada model Gemini yang tersedia.")
 
 
 async def _invoke_llm(
@@ -125,7 +136,7 @@ async def _invoke_llm(
     system_prompt: str,
 ) -> Tuple[Optional[str], str, str]:
     gemini_key = get_setting(db, "gemini_api_key")
-    gemini_model = model if (provider == "gemini" and model) else (get_setting(db, "gemini_model") or "gemini-2.5-flash")
+    gemini_model = model if (provider == "gemini" and model) else (get_setting(db, "gemini_model") or "gemini-3.5-flash-lite")
     ollama_url = get_setting(db, "ollama_base_url") or "http://localhost:11434"
     ollama_model = model if (provider == "ollama" and model) else (get_setting(db, "ollama_model") or "llama3.2")
 
