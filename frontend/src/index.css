@@ -3,9 +3,10 @@
 @tailwind utilities;
 
 @layer base {
-  body {
+  html, body {
     font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, sans-serif;
     -webkit-tap-highlight-color: transparent;
+    background-color: #f7f8fa;
   }
 }
 
