@@ -24,25 +24,29 @@ DATABASE_URL = os.getenv("DATABASE_URL") or _build_mysql_url()
 
 
 def ensure_mysql_database():
-    """Create the MySQL database automatically if it does not exist yet."""
+    """Create the MySQL database automatically if it does not exist yet (skips gracefully if user lacks global CREATE privilege)."""
     if not DATABASE_URL.startswith("mysql"):
         return
-    conn = pymysql.connect(
-        host=MYSQL_HOST,
-        port=MYSQL_PORT,
-        user=MYSQL_USER,
-        password=MYSQL_PASSWORD,
-        charset="utf8mb4",
-        autocommit=True,
-    )
     try:
-        with conn.cursor() as cur:
-            cur.execute(
-                f"CREATE DATABASE IF NOT EXISTS `{MYSQL_DATABASE}` "
-                "CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci"
-            )
-    finally:
-        conn.close()
+        conn = pymysql.connect(
+            host=MYSQL_HOST,
+            port=MYSQL_PORT,
+            user=MYSQL_USER,
+            password=MYSQL_PASSWORD,
+            charset="utf8mb4",
+            autocommit=True,
+        )
+        try:
+            with conn.cursor() as cur:
+                cur.execute(
+                    f"CREATE DATABASE IF NOT EXISTS `{MYSQL_DATABASE}` "
+                    "CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci"
+                )
+        finally:
+            conn.close()
+    except Exception:
+        # In shared/CloudPanel hosting, the database already exists and the DB user only has rights on that DB
+        pass
 
 
 ensure_mysql_database()
