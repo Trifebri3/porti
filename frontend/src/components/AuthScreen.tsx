@@ -10,8 +10,8 @@ interface Props {
 export const AuthScreen: React.FC<Props> = ({ onAuthenticated }) => {
   const [mode, setMode] = useState<'login' | 'register'>('login');
   const [fullName, setFullName] = useState('');
-  const [email, setEmail] = useState('admin@portopulse.local');
-  const [password, setPassword] = useState('admin123');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
   const [showPass, setShowPass] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -154,13 +154,6 @@ export const AuthScreen: React.FC<Props> = ({ onAuthenticated }) => {
             {mode === 'login' ? 'Masuk' : 'Buat Akun'}
           </button>
         </form>
-
-        {mode === 'login' && (
-          <p className="text-[11px] text-slate-400 text-center leading-relaxed">
-            Akun bawaan: <span className="text-slate-600 font-medium">admin@portopulse.local</span> ·{' '}
-            <span className="text-slate-600 font-medium">admin123</span>
-          </p>
-        )}
       </div>
     </div>
   );
