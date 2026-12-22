@@ -106,6 +106,7 @@ export const AuthScreen: React.FC<Props> = ({ onAuthenticated }) => {
               <input
                 required
                 type="email"
+                autoComplete="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="nama@email.com"
@@ -122,6 +123,7 @@ export const AuthScreen: React.FC<Props> = ({ onAuthenticated }) => {
                 required
                 minLength={mode === 'register' ? 6 : 1}
                 type={showPass ? 'text' : 'password'}
+                autoComplete={mode === 'login' ? 'current-password' : 'new-password'}
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••"
