@@ -475,23 +475,21 @@ def generate_post_with_custom_model(
         )
     else:
         hook_prefix = {
-            "achievement": f"Bangga bisa berbagi pencapaian terbaru: {title} 🏆",
-            "campus_pro": f"Mengubah karya kampus menjadi standar industri — cerita di balik {title} 🚀",
-            "real_project": f"Behind the build: membangun solusi nyata lewat {title} 💡",
-            "pro_activity": f"Berbagi ilmu & bertumbuh bersama komunitas lewat {title} ✨",
-            "social_impact": f"Berkontribusi untuk dampak sosial yang nyata lewat {title} 🌱",
-            "other_activity": f"Pengalaman berharga yang memperkaya perjalanan saya: {title} 🌟",
-        }.get(category, f"Milestone terbaru: {title} 🚀")
+            "achievement": f"Beberapa waktu lalu, saya berkesempatan melewati satu tahap pembelajaran penting lewat {title}.",
+            "campus_pro": f"Dari ruang kuliah, saya belajar banyak hal nyata ketika mengerjakan {title}.",
+            "real_project": f"Sedikit berbagi cerita dari proses di balik {title}.",
+            "pro_activity": f"Senang sekali bisa bertukar pikiran dan belajar bersama rekan-rekan melalui {title}.",
+            "social_impact": f"Salah satu hal yang paling berkesan bagi saya akhir-akhir ini adalah keterlibatan dalam {title}.",
+            "other_activity": f"Berbagi sedikit catatan pembelajaran dari pengalaman saya di {title}.",
+        }.get(category, f"Sedikit catatan dari proses yang saya jalani bersama {title}.")
 
         body = (
             f"{hook_prefix}\n\n"
-            f"{subtitle or description[:240]}\n\n"
-            f"Highlight utama dari perjalanan ini:\n"
-            f"• Peran: {role or 'Builder & Contributor'}{f' di {organization}' if organization else ''}\n"
-            f"• Teknologi & Pendekatan: {', '.join(tech_stack) if tech_stack else 'Eksekusi end-to-end'}\n"
-            f"• Hasil & Dampak: {impact_metrics or 'Terdokumentasi lengkap dengan bukti nyata'}\n"
-            f"{f'• Berkaitan dengan Project: {related_project_title}' + chr(10) if related_project_title else ''}"
-            f"{f'🔗 Detail / Demo: {project_url}' + chr(10) if project_url else ''}\n"
+            f"{subtitle or description[:260]}\n\n"
+            f"{f'Dalam kesempatan ini saya berperan sebagai {role}' + (f' di {organization}' if organization else '') + '.' + chr(10) if role or organization else ''}"
+            f"{f'Hal yang paling saya syukuri adalah dampaknya yang bisa dirasakan: {impact_metrics}.' + chr(10) if impact_metrics else ''}"
+            f"{f'Pengalaman ini juga berkaitan erat dengan {related_project_title}.' + chr(10) if related_project_title else ''}"
+            f"{f'Detail selengkapnya bisa dilihat di {project_url}.' + chr(10) if project_url else ''}\n"
             f"{cta}\n\n"
             f"{hashtags}"
         )
